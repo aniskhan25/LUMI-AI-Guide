@@ -8,7 +8,7 @@ export PROJECT_ACCOUNT="${PROJECT_ACCOUNT:-project_462000131}"
 # Pinned to a specific date-stamped image rather than a `latest` symlink, so a new
 # container release cannot change behaviour under you. Look in
 # /appl/local/laifs/containers/ for newer images and update this line deliberately.
-export CONTAINER="${CONTAINER:-/appl/local/laifs/containers/lumi-multitorch-u24r72f21m50t211-20260929_104918/lumi-multitorch-full-u24r72f21m50t211-20260929_104918.sif}"
+export CONTAINER="${CONTAINER:-/appl/local/laifs/containers/lumi-multitorch-u24r72f21m50t211-20261028_090706/lumi-multitorch-full-u24r72f21m50t211-20261028_090706.sif}"
 export SCRATCH_ROOT="${SCRATCH_ROOT:-/scratch/${PROJECT_ACCOUNT}/${USER}}"
 
 # --- Modules ---
