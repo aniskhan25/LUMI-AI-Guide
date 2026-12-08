@@ -38,6 +38,8 @@ def set_cpu_affinity(local_rank):
 set_cpu_affinity(local_rank)
 
 if rank == 0:
+    # MLflow >= 3.18 refuses the file store unless this is set.
+    os.environ.setdefault("MLFLOW_ALLOW_FILE_STORE", "true")
     mlflow.set_tracking_uri(os.environ["PWD"] + "/mlruns")
     mlflow.start_run(run_name=os.getenv("SLURM_JOB_ID", "local"))
 

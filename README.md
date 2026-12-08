@@ -7,7 +7,7 @@ A practical guide for running AI training on LUMI, built around a runnable Visio
 The official container for all lessons:
 
 ```
-/appl/local/laifs/containers/lumi-multitorch-u24r72f21m50t211-20261028_090706/lumi-multitorch-full-u24r72f21m50t211-20261028_090706.sif
+/appl/local/laifs/containers/lumi-multitorch-u24r72f21m50t213-20261203_155213/lumi-multitorch-full-u24r72f21m50t213-20261203_155213.sif
 ```
 
 This is a pinned, date-stamped image rather than a `latest` symlink, so a new container

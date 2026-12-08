@@ -31,6 +31,7 @@ Open source, no account needed. Runs are stored locally (directory or SQLite) an
 import mlflow
 
 if rank == 0:
+    os.environ.setdefault("MLFLOW_ALLOW_FILE_STORE", "true")
     mlflow.set_tracking_uri(os.environ["PWD"] + "/mlruns")
     mlflow.start_run(run_name=os.getenv("SLURM_JOB_ID"))
 
@@ -49,7 +50,9 @@ To visualise, go to **Apps → MLflow** in the LUMI web interface and point it a
 /scratch/project_462000131/<username>/LUMI-AI-Guide/5-experiment-tracking/mlruns
 ```
 
-File-based tracking avoids the MLflow schema version mismatch between the container (MLflow 3.17.2) and the LUMI dashboard (MLflow 3.11.1). File-based tracking is also preferred over SQLite on Lustre filesystems, where many small random writes perform poorly.
+File-based tracking avoids the MLflow schema version mismatch between the container (MLflow 3.18.0) and the LUMI dashboard (MLflow 3.11.1). File-based tracking is also preferred over SQLite on Lustre filesystems, where many small random writes perform poorly.
+
+From MLflow 3.18 the file store is in maintenance mode and MLflow raises an error when you use it unless `MLFLOW_ALLOW_FILE_STORE=true` is set, which is why the script sets it before choosing the tracking URI.
 
 Check what your container ships before assuming the versions above still hold:
 
